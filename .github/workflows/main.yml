@@ -33,6 +33,7 @@ jobs:
           CHAOXING_USERNAME: ${{ secrets.CHAOXING_USERNAME }}
           CHAOXING_PASSWORD: ${{ secrets.CHAOXING_PASSWORD }}
           CHAOXING_COURSE_LIST: ${{ secrets.CHAOXING_COURSE_LIST }}
+          TIKU_GO_AUTHORIZATION: ${{ secrets.TIKU_GO_AUTHORIZATION }}
         run: |
           cat > config.ini <<EOF
           [common]
@@ -51,7 +52,7 @@ jobs:
           cover_rate = 0.85
           delay = 3.0
           use_cache = true
-          go_authorization =
+          go_authorization = $TIKU_GO_AUTHORIZATION
           go_min_interval = 3.0
           go_retry_times = 3
           go_retry_backoff = 1.2
